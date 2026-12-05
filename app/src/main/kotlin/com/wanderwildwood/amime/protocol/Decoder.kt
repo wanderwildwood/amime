@@ -132,7 +132,7 @@ object Decoder {
 
     private fun selfInfo(f: ByteArray) = Frame.SelfInfo(
         advertType = f.u8(1),
-        txPowerDbm = f.u8(2),
+        txPowerDbm = f.i8(2),
         maxTxPowerDbm = f.u8(3),
         publicKey = f.copyOfRange(4, 4 + Sizes.PUB_KEY),
         latitude = f.i32(36),
