@@ -1,6 +1,7 @@
 package com.wanderwildwood.amime
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -72,6 +73,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    // Lint takes ComponentActivity's own override for a library-only one; the method is Activity's and public.
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         Notice.pressed(event)
         return super.dispatchKeyEvent(event)

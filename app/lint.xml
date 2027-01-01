@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- DarkMode.kt is shared unchanged by every app of the family. It reads two theme attributes by their
+         place in its own list (0 and 1), which lint takes for resource ids. Only that file is excused. -->
+    <issue id="ResourceType">
+        <ignore path="**/ui/DarkMode.kt" />
+    </issue>
+</lint>
