@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every word this app says to a person, so that somebody who speaks a language it does not
+    can put it into theirs without touching Kotlin. Nothing here is translated yet; the point
+    of the file is that it now can be.
+
+    What is deliberately not here: the names of the two things it talks about. MeshCore is a
+    product and Nordic UART is a specification, and neither is translated anywhere else.
+-->
+<resources>
+    <string name="app_name">Mesh</string>
+
+    <!-- Choosing a radio -->
+    <string name="radios_title">Funkgeräte</string>
+    <string name="radios_looking_sentence">Suche läuft.</string>
+    <string name="radios_none">Kein Funkgerät gefunden. Es kann außer Reichweite oder ausgeschaltet sein.</string>
+    <string name="radios_not_looked">Noch nicht gesucht. Tippe erneut auf Suchen.</string>
+    <string name="radios_open_settings">Einstellungen dieser App öffnen</string>
+    <string name="radios_look_again">Erneut suchen</string>
+    <string name="radios_looking">Suche läuft</string>
+    <!-- The signal strength of a radio that has not been connected to yet, in dBm. -->
+    <string name="radios_signal">%1$d dBm</string>
+    <!-- %1$d is the six-digit PIN the firmware ships with. -->
+    <!-- %1$s is the radio's name. -->
+    <string name="radios_connecting">Verbinde mit %1$s.</string>
+    <string name="radios_connecting_kind">Verbinde mit %1$s (%2$s).</string>
+    <string name="radio_subtitle_meshtastic">Meshtastic-Funkgerät</string>
+    <string name="radio_subtitle_meshcore">MeshCore-Funkgerät</string>
+    <string name="radios_pairing">Koppeln. Die PIN gehört dem Funkgerät selbst: Ein Knoten mit Bildschirm zeigt sie an, einer ohne hat %1$d, bis sie geändert wird.</string>
+
+    <!-- Everyone the radio knows -->
+    <string name="people_repeater">Repeater</string>
+    <string name="people_room">Raum</string>
+    <string name="people_sensor">Sensor</string>
+    <!-- Only messages from the other end, and only ones not yet read. -->
+    <plurals name="people_unread">
+        <item quantity="one">%1$d ungelesen</item>
+        <item quantity="other">%1$d ungelesen</item>
+    </plurals>
+    <string name="people_announce">Dieses Funkgerät ankündigen</string>
+    <string name="people_announced">Angekündigt. Wer es gehört hat, kann diesem Funkgerät jetzt schreiben.</string>
+    <string name="people_not_connected">Mit keinem Funkgerät verbunden.</string>
+    <string name="people_nothing_heard">Noch niemand, und seit dem Verbinden nichts in der Luft gehört.</string>
+    <!-- %1$d is a count of packets; %2$s is either empty or the strongest reading below. -->
+    <plurals name="people_heard">
+        <item quantity="one">Noch niemand, aber seit dem Verbinden %1$d Paket gehört%2$s. Etwas sendet in Reichweite; nichts davon ein lesbares Inserat.</item>
+        <item quantity="other">Noch niemand, aber seit dem Verbinden %1$d Pakete gehört%2$s. Etwas sendet in Reichweite; nichts davon ein lesbares Inserat.</item>
+    </plurals>
+    <string name="people_heard_strongest">, stärkstes %1$.1f dB</string>
+
+    <!-- Channels: group chat shared by everyone holding the channel's key -->
+    <string name="channel_kind">Kanal</string>
+    <string name="channel_join">Kanal beitreten</string>
+    <!-- #meshavl is an example of a channel name and is not translated. -->
+    <string name="join_name_note">Ein Name, wie #meshavl. Wer den Namen kennt, kann mitlesen.</string>
+    <string name="join_key_note">Schlüssel, nur für einen privaten Kanal: die 32 Zeichen, die sein Besitzer teilt.</string>
+    <string name="join_join">Beitreten</string>
+    <string name="join_no_name">Ein Kanal braucht einen Namen.</string>
+    <string name="join_name_too_long">Dieser Name ist länger, als das Funkgerät speichert.</string>
+    <string name="join_bad_key">Ein Schlüssel hat 32 Zeichen, 0 bis 9 und a bis f.</string>
+    <string name="join_no_room">Das Funkgerät enthält so viele Kanäle, wie es kann. Verlasse zuerst einen.</string>
+    <string name="channel_leave">Verlassen</string>
+    <string name="channel_leave_armed">Verlassen — erneut tippen</string>
+    <!-- Top bar of a conversation: deletes its messages; the person or channel stays -->
+    <string name="thread_delete">Löschen</string>
+    <string name="thread_delete_armed">Nachrichten löschen — erneut tippen</string>
+
+    <!-- The radio's battery: volts, then roughly what they mean. -->
+    <string name="battery">%1$.2f V, %2$s</string>
+    <string name="battery_full">voll</string>
+    <string name="battery_good">gut</string>
+    <string name="battery_getting_low">wird schwach</string>
+    <string name="battery_low">schwach</string>
+
+    <!-- Logging in to a repeater -->
+    <string name="login_title">Bei %1$s anmelden</string>
+    <string name="login_whose_password">Das eigene Passwort des Knotens, nicht das dieses Telefons.</string>
+    <string name="login_cancel">Abbrechen</string>
+    <string name="login_in">Anmelden</string>
+    <string name="login_show">Anzeigen</string>
+    <string name="login_hide">Verbergen</string>
+
+    <!-- A thread -->
+    <string name="conversation_back">Zurück</string>
+    <string name="conversation_send">Senden</string>
+    <!-- Shown only near the limit: how many bytes are left, or how many are over it. -->
+    <plurals name="conversation_left">
+        <item quantity="one">%1$d übrig</item>
+        <item quantity="other">%1$d übrig</item>
+    </plurals>
+    <plurals name="conversation_too_many">
+        <item quantity="one">%1$d zu viel</item>
+        <item quantity="other">%1$d zu viel</item>
+    </plurals>
+    <string name="message_refused">Das Funkgerät wollte dies nicht senden</string>
+    <string name="message_no_confirmation">Gesendet; es wird keine Bestätigung geben</string>
+    <string name="message_sending">Wird gesendet</string>
+    <string name="message_waiting">Warte auf eine Bestätigung</string>
+    <string name="message_unanswered">Gesendet, und in der Zeit, die das Funkgerät erwartet hat, kam keine Bestätigung</string>
+    <!-- Shown under the newest message of yours that went out and never came back. -->
+    <string name="message_send_again">Tippe, um es erneut zu senden.</string>
+    <!-- The same, where the radio has a route that may be the reason nothing came back. -->
+    <string name="message_send_again_new_route">Tippe, um die Route zu vergessen und erneut zu senden, damit es seinen eigenen Weg findet.</string>
+    <!-- %1$d is which try this is: the second, the third. -->
+    <plurals name="message_sending_again">
+        <item quantity="one">Senden, Versuch %1$d</item>
+        <item quantity="other">Senden, Versuch %1$d</item>
+    </plurals>
+    <string name="message_unresolved">Gesendet, bevor diese App zuletzt geschlossen wurde; keine Antwort wurde je gesehen</string>
+    <string name="message_through_mesh">Durch das Mesh</string>
+    <string name="message_weak_signal">Schwaches Signal</string>
+    <!-- Appended to either of the two lines above. -->
+    <string name="message_signal">, %1$.1f dB</string>
+
+    <!-- Administering a repeater -->
+    <string name="console_close">Schließen</string>
+    <string name="console_logging_in">Anmeldung läuft. Die Antwort kommt über die Luft zurück.</string>
+    <string name="console_refused">Abgelehnt. Es sagt nicht, ob das Passwort oder ein voller Knoten die Ursache war.</string>
+    <string name="console_administrator">Als Administrator angemeldet.</string>
+    <string name="console_guest">Als Gast angemeldet. Ein Repeater beantwortet Befehle nur von einem Administrator, daher wird er diese nicht beantworten.</string>
+    <!-- `help` is typed at the repeater exactly as it appears and is not translated. -->
+    <string name="console_nothing_asked">Noch nichts gefragt. `help` listet auf, was er beantwortet.</string>
+    <string name="console_send">Senden</string>
+
+    <!-- About -->
+    <string name="about">Über</string>
+    <!-- %1$s is the version, as 0.1.0. -->
+    <string name="about_title">Mesh %1$s</string>
+    <string name="about_what">Ein Begleiter für ein MeshCore- oder Meshtastic-Funkgerät. Nachrichten gehen per Bluetooth an das Funkgerät neben dir und dann durch das Mesh.</string>
+    <string name="about_reach">Nichts hier berührt das Internet. Es gibt kein Konto, keinen Server und keinen Mobilfunkanbieter — nur das Funkgerät und das, was es erreichen kann.</string>
+    <string name="about_while_closed">Nachrichten, die ankommen, während dies geschlossen ist, warten auf dem Funkgerät und erscheinen, wenn du es öffnest. Nichts hier läuft im Hintergrund, und nichts unterbricht dich.</string>
+    <string name="about_privacy_title">Datenschutz</string>
+    <string name="about_privacy_net">Mesh hat keinerlei Internetzugang. Es nutzt Bluetooth nur, um mit deinem Funkgerät zu sprechen.</string>
+    <string name="about_privacy_air">Was du sendest, verlässt dein Funkgerät über das Mesh, und die Funkgeräte anderer Leute empfangen es. Eine Direktnachricht ist für die Person verschlüsselt, an die du schreibst, sodass nur sie sie lesen kann. Eine Kanalnachricht ist mit dem Schlüssel dieses Kanals verschlüsselt, und wer den Schlüssel hat, kann sie lesen. Der Schlüssel von Public ist in jedes MeshCore-Funkgerät eingebaut, der Schlüssel eines #hashtag-Kanals ergibt sich aus seinem Namen, und der Standardschlüssel des Meshtastic-Kanals ist weithin bekannt, sodass jeder diese lesen kann. Nur ein privater Kanal mit einem Schlüssel, den du selbst geteilt hast, ist auf die Personen beschränkt, denen du den Schlüssel gegeben hast.</string>
+    <string name="about_privacy_open">Nicht vor jemandem in Reichweite verborgen: dass zwei Funkgeräte miteinander sprechen, der Name deines Funkgeräts und die Inserate, die es sendet, sowie eine feste Position, die du auf einem Meshtastic-Funkgerät speicherst.</string>
+    <string name="about_privacy_kept">Deine Unterhaltungen bleiben auf diesem Telefon und deine Kontakte auf deinem Funkgerät. Es gibt keine Werbung, keine Analysen und kein Tracking. „Feed the llamas“ in Über öffnet eine Spenden-Seite (square.link) in deinem Browser, nur wenn du darauf tippst. Die App sendet dorthin nichts; wenn du spendest, wird die Zahlung auf dieser Seite von Square abgewickelt, nicht von dieser App.</string>
+    <string name="about_terms_title">Bedingungen</string>
+    <string name="about_terms">Mesh ist freie Software unter der GNU General Public License, ausschließlich Version 3. Sie kommt ohne jede Gewährleistung: Nutze sie auf eigenes Risiko. Eine Nachricht kann verspätet sein, verloren gehen oder nie jemanden erreichen, und ein Funkgerät kann außer Reichweite sein. Verlass dich im Notfall nicht allein darauf; ruf deine örtliche Notrufnummer an. Mesh wird nicht von Meshtastic LLC oder MeshCore hergestellt oder unterstützt. Eine Spende über „Feed the llamas“ ist freiwillig und schaltet nichts frei: Die App ist mit oder ohne Spende dieselbe.</string>
+    <string name="about_licence">GNU General Public License v3 only</string>
+    <string name="about_firmware">Die Firmware eines Funkgeräts wird an einem Computer aktualisiert, mit dem Meshtastic-Web-Flasher oder seiner Dokumentation, nicht aus Mesh.</string>
+    <string name="mt_no_map_app">Auf diesem Telefon gibt es keine Karten-App, um diese Position zu öffnen.</string>
+    <string name="about_no_browser">Auf diesem Telefon gibt es keinen Browser, um das zu öffnen.</string>
+    <string name="about_close">Schließen</string>
+
+    <!-- What went wrong. All of these are shown to a person, not logged. -->
+    <!-- %1$s is one of the lines below. -->
+    <string name="problem_tap_to_clear">%1$s — tippen zum Ausblenden</string>
+    <string name="problem_old_format">Das Funkgerät antwortet in einem älteren Format; Nachrichten sind möglicherweise unlesbar.</string>
+    <string name="problem_truncated">Ein Teil einer Nachricht ging zwischen dem Funkgerät und dem Telefon verloren.</string>
+    <string name="problem_no_answer">Das Funkgerät hat sich verbunden, aber nie gesagt, wer es ist. Aus- und wieder einschalten ist meist, was es will.</string>
+    <string name="problem_bluetooth_off">Bluetooth ist aus.</string>
+    <string name="problem_scan_refused">Android wollte keine Suche starten. Es begrenzt, wie oft eine App suchen darf; eine halbe Minute beseitigt das meist.</string>
+    <string name="problem_no_permission">Ohne die Berechtigung, Bluetooth zu nutzen, kann diese App nicht nach einem Funkgerät suchen. In den Android-Einstellungen für diese App wird sie erteilt.</string>
+    <string name="problem_contacts_full">Das Funkgerät enthält so viele Kontakte, wie es kann, daher erscheint niemand Neues, bis einige entfernt werden.</string>
+    <string name="problem_no_key">Dieser Kontakt kam ohne vollständigen Schlüssel an, daher gibt es keine Möglichkeit, sich bei ihm anzumelden.</string>
+    <string name="problem_channel_refused">Das Funkgerät wollte diesen Kanal nicht annehmen.</string>
+    <string name="problem_not_saving">Nachrichten werden auf diesem Telefon nicht gespeichert.</string>
+    <string name="aside_row">Ältere Unterhaltungsdatei speichern</string>
+    <string name="aside_row_line">%1$s konnte von dieser Version nicht gelesen werden und wurde beiseitegelegt. Tippe, um eine Kopie zu speichern.</string>
+    <string name="aside_saved">Eine Kopie der älteren Unterhaltungsdatei wurde gespeichert.</string>
+    <string name="aside_not_saved">Die ältere Unterhaltungsdatei konnte nicht gespeichert werden.</string>
+
+    <string name="ble_refused">Der Bluetooth-Stack wollte keinen weiteren Vorgang annehmen.</string>
+    <string name="ble_no_answer">Die Bluetooth-Verbindung hörte auf zu antworten, daher wurde ein Frame aufgegeben.</string>
+    <string name="ble_not_connected">Mit keinem Funkgerät verbunden.</string>
+    <!-- %1$d is the Bluetooth stack's own status number; 133 is the usual one -->
+    <string name="ble_could_not_connect">Das Funkgerät wollte die Verbindung nicht annehmen (%1$d). Es nimmt jeweils nur eine an, daher ist es möglicherweise noch mit einem anderen Telefon oder Computer verbunden: Trenne es dort, oder schalte das Funkgerät aus und wieder ein, und versuche es erneut.</string>
+    <!-- %1$d is the size of the frame, %2$d what the link will carry. -->
+    <plurals name="ble_frame_too_long">
+        <item quantity="one">Ein Frame von %1$d Byte passt nicht in %2$d.</item>
+        <item quantity="other">Ein Frame von %1$d Bytes passt nicht in %2$d.</item>
+    </plurals>
+    <string name="ble_pairing_failed">Die Kopplung ist fehlgeschlagen oder wurde abgelehnt.</string>
+    <string name="ble_no_service">Dieses Gerät hat keinen Nordic-UART-Dienst.</string>
+    <string name="ble_missing_characteristic">Dem UART-Dienst fehlt eine Characteristic.</string>
+    <!-- %1$d is the size the link settled on. -->
+    <plurals name="ble_small_mtu">
+        <item quantity="one">Die Verbindung trägt nur %1$d Byte, was kein ganzer Frame ist.</item>
+        <item quantity="other">Die Verbindung trägt nur %1$d Bytes, was kein ganzer Frame ist.</item>
+    </plurals>
+    <string name="ble_no_cccd">Das Funkgerät hat keinen Ort, an dem man Benachrichtigungen anfragen könnte, daher bleibt es stumm.</string>
+    <!-- %1$d is the Bluetooth stack's own number for what went wrong. -->
+    <string name="ble_forget_radio">Vergiss dieses Funkgerät in den Bluetooth-Einstellungen des Telefons und verbinde dich dann erneut.</string>
+    <string name="ble_notifications_refused">Benachrichtigungen konnten nicht aktiviert werden (%1$d).</string>
+    <string name="ble_write_failed">Ein Frame wurde nicht geschrieben (%1$d).</string>
+
+    <!-- Meshtastic -->
+    <string name="ble_read_failed">Das Funkgerät konnte nicht gelesen werden (%1$d).</string>
+    <string name="problem_mt_old">Dieses Funkgerät läuft mit Meshtastic %1$s, das älter als 2.5 ist. Aktualisiere seine Firmware, um es hier zu nutzen.</string>
+    <string name="radio_kind_meshtastic">Meshtastic</string>
+    <string name="radio_kind_meshcore">MeshCore</string>
+    <string name="radios_pairing_mt">Koppeln. Ein Funkgerät mit Bildschirm zeigt die PIN darauf an; eines ohne nutzt %1$d.</string>
+    <string name="mt_region_unset">Für dieses Funkgerät ist keine Region festgelegt, daher sendet es nicht. Tippe, um eine zu wählen.</string>
+    <string name="mt_no_position">Noch keine Position für dieses Funkgerät. Tippe, um deine einzugeben, für Entfernungen.</string>
+    <string name="mt_region_button">Region: %1$s</string>
+    <string name="mt_region_title">Region</string>
+    <string name="mt_region_law">Die Region muss zum Gesetz an deinem Ort passen. Das Funkgerät startet nach dem Festlegen neu.</string>
+    <string name="mt_region_confirm">Region auf %1$s setzen? Das Funkgerät startet neu.</string>
+    <string name="mt_region_set">Setzen</string>
+    <string name="mt_region_none">nicht festgelegt</string>
+    <string name="mt_region_us">Vereinigte Staaten</string>
+    <string name="mt_region_eu433">Europa 433 MHz</string>
+    <string name="mt_region_eu868">Europa 868 MHz</string>
+    <string name="mt_region_cn">China</string>
+    <string name="mt_region_jp">Japan</string>
+    <string name="mt_region_anz">Australien und Neuseeland</string>
+    <string name="mt_region_kr">Korea</string>
+    <string name="mt_region_tw">Taiwan</string>
+    <string name="mt_region_ru">Russland</string>
+    <string name="mt_region_in">Indien</string>
+    <string name="mt_position_title">Wo du bist</string>
+    <string name="mt_position_help">Grad, zum Beispiel 30.1234 und -40.5678. Wird nur für Entfernungsberechnungen verwendet; bleibt auf diesem Telefon.</string>
+    <string name="mt_position_lat">Breitengrad</string>
+    <string name="mt_position_lon">Längengrad</string>
+    <string name="mt_open_maps">In Karten öffnen</string>
+    <string name="mt_powered">mit Strom</string>
+    <string name="mt_battery">%1$d%% Akku</string>
+    <string name="mt_direct">direkt</string>
+    <plurals name="mt_hops">
+        <item quantity="one">%1$d Sprung</item>
+        <item quantity="other">%1$d Sprünge</item>
+    </plurals>
+    <string name="mt_snr">SNR %1$.1f</string>
+    <string name="mt_under_1_km">unter 1 km</string>
+    <string name="mt_away">%1$d km %2$s</string>
+    <string name="mt_age_now">gerade eben</string>
+    <string name="mt_age_min">vor %1$d Min.</string>
+    <string name="mt_age_hours">vor %1$d Std.</string>
+    <string name="mt_age_days">vor %1$d T.</string>
+    <string name="mt_fail_no_route">Keine Route zu ihnen.</string>
+    <string name="mt_fail_no_answer">Das Funkgerät hat es mehrmals gesendet und nichts zurückgehört.</string>
+    <string name="mt_fail_no_channel">Sie teilen diesen Kanal nicht.</string>
+    <string name="mt_fail_too_large">Zu lang für das Funkgerät zum Senden.</string>
+    <string name="mt_fail_duty_cycle">Das Funkgerät hat sein Sendelimit für jetzt erreicht.</string>
+    <string name="mt_fail_no_key">Ihr Schlüssel ist noch nicht bekannt. Versuche es erneut, sobald sie gehört wurden.</string>
+    <string name="mt_fail_rate">Zu schnell gesendet. Warte einen Moment.</string>
+
+    <!-- Meshtastic channels -->
+    <string name="mtx_channels_title">Kanäle</string>
+    <string name="mtx_channels_note">Das Funkgerät hat acht Plätze. Der erste ist der Hauptkanal: Sein Name und Schlüssel legen die Frequenz fest. Alle auf einem Kanal brauchen denselben Namen und Schlüssel.</string>
+    <string name="mtx_slot_free">Freier Platz</string>
+    <string name="mtx_role_primary">Haupt</string>
+    <string name="mtx_role_secondary">Neben</string>
+    <string name="mtx_key_none">kein Schlüssel</string>
+    <string name="mtx_key_default">Standardschlüssel</string>
+    <string name="mtx_key_variant">Standardschlüssel, Variante</string>
+    <string name="mtx_key_128">eigener Schlüssel, 128 Bit</string>
+    <string name="mtx_key_256">eigener Schlüssel, 256 Bit</string>
+    <string name="mtx_key_odd">ungewöhnlicher Schlüssel</string>
+    <string name="mtx_channel_line">%1$s · %2$s</string>
+    <string name="mtx_add">Kanal hinzufügen</string>
+    <string name="mtx_scan">QR scannen</string>
+    <string name="mtx_paste">Link einfügen</string>
+    <string name="mtx_show">Als QR anzeigen</string>
+    <string name="mtx_not_ready">Das Funkgerät hat dieser App noch nicht fertig von sich erzählt.</string>
+    <string name="mtx_new_title">Neuer Kanal</string>
+    <string name="mtx_edit_title">Kanal bearbeiten</string>
+    <string name="mtx_name_label">Name, bis zu 11 Buchstaben</string>
+    <string name="mtx_key_label">Schlüssel</string>
+    <string name="mtx_key_keep">Vorhandenen Schlüssel behalten</string>
+    <string name="mtx_key_choose_none">Kein Schlüssel. Wer zuhört, kann mitlesen.</string>
+    <string name="mtx_key_choose_default">Der Standardschlüssel. Wer ein Meshtastic-Funkgerät hat, kann mitlesen.</string>
+    <string name="mtx_key_choose_random">Neuen zufälligen Schlüssel erzeugen (256 Bit)</string>
+    <string name="mtx_key_choose_paste">Schlüssel einfügen</string>
+    <string name="mtx_key_paste_label">Schlüssel als Base64 (16 oder 32 Bytes)</string>
+    <string name="mtx_key_paste_bad">Das ist kein Schlüssel, den das Funkgerät nutzen kann. Er muss 16 oder 32 Bytes in Base64 sein.</string>
+    <string name="mtx_uplink">Diesen Kanal an MQTT weitergeben (Uplink)</string>
+    <string name="mtx_downlink">Diesen Kanal von MQTT übernehmen (Downlink)</string>
+    <string name="mtx_on">An</string>
+    <string name="mtx_off">Aus</string>
+    <string name="mtx_save">Speichern</string>
+    <string name="mtx_delete">Diesen Kanal entfernen</string>
+    <string name="mtx_new_effect">Fügt einen Nebenkanal an Platz %1$d hinzu. Das Funkgerät behält ihn sofort und startet nicht neu. Deine Position wird darauf nicht geteilt.</string>
+    <string name="mtx_edit_effect">Speichert sofort an Platz %1$d. Das Funkgerät startet nicht neu.</string>
+    <string name="mtx_primary_warn">Dies ist der Hauptkanal. Wenn du seinen Namen oder Schlüssel änderst, wechselt das Funkgerät auf eine andere Frequenz, und Funkgeräte mit dem alten Namen und Schlüssel werden dich nicht mehr hören.</string>
+    <string name="mtx_delete_confirm">%1$s entfernen? Sein Schlüssel wird vom Funkgerät gelöscht, und Nachrichten darauf können nicht mehr gesendet oder gelesen werden.</string>
+    <string name="mtx_delete_do">Entfernen</string>
+    <string name="mtx_saved">Gespeichert. Das Funkgerät hat nicht neu gestartet.</string>
+    <string name="mtx_added">%1$d hinzugefügt.</string>
+    <string name="mtx_removed">Entfernt.</string>
+    <string name="mtx_refused_save">Das Funkgerät hat das nicht angenommen. Prüfe den Namen und den Schlüssel.</string>
+    <string name="mtx_import_title">Kanäle in diesem Link</string>
+    <string name="mtx_import_add">Wird hinzugefügt</string>
+    <string name="mtx_import_present">Schon auf diesem Funkgerät</string>
+    <string name="mtx_import_noroom">Kein freier Platz</string>
+    <string name="mtx_import_refused">Name zu lang für das Funkgerät</string>
+    <string name="mtx_import_item">%1$s · %2$s</string>
+    <string name="mtx_import_do">%1$d hinzufügen</string>
+    <string name="mtx_import_nothing">Nichts in diesem Link kann hinzugefügt werden.</string>
+    <string name="mtx_import_lora">Dieser Link enthält auch Funkeinstellungen: Region %1$s, Modem-Preset %2$s. Das Hinzufügen der Kanäle wendet sie nicht an.</string>
+    <string name="mtx_import_lora_do">Auch die Funkeinstellungen ändern</string>
+    <string name="mtx_import_lora_confirm">Dies ersetzt Region und Modem-Preset dieses Funkgeräts durch die des Links (Region %1$s, Preset %2$s). Funkgeräte mit anderen Einstellungen werden dich nicht mehr hören. Sendeleistung, Sprunglimit und Sendezeit bleiben, wie sie sind. Das Funkgerät startet neu und der Link bricht ab.</string>
+    <string name="mtx_import_lora_yes">Ändern und neu starten</string>
+    <string name="mtx_import_lora_sent">Gesendet. Das Funkgerät startet neu; verbinde dich erneut aus der Liste.</string>
+    <string name="mtx_paste_title">Kanal-Link einfügen</string>
+    <string name="mtx_paste_label">https://meshtastic.org/e/#...</string>
+    <string name="mtx_paste_go">Lesen</string>
+    <string name="mtx_bad_link">Das ist kein Meshtastic-Kanal-Link.</string>
+    <string name="mtx_scan_prompt">Auf einen Meshtastic-Kanal-QR richten</string>
+    <string name="mtx_scan_none">Nichts auf diesem Telefon hat geantwortet. Installiere die Kamera-App oder einen QR-Scanner, der die ZXing-Scan-Anfrage beantwortet.</string>
+    <string name="mtx_qr_title">Kanäle als QR</string>
+    <string name="mtx_qr_warn">Wer dies scannt, kann auf diesen Kanälen lesen und schreiben. Die Schlüssel sind darin.</string>
+    <string name="mtx_qr_settings">Region und Modem-Preset: %1$s</string>
+    <string name="mtx_qr_settings_help">Ja lässt das andere Funkgerät sie ebenfalls übernehmen. Nein fügt nur die Kanäle hinzu.</string>
+    <string name="mtx_yes">Ja</string>
+    <string name="mtx_no">Nein</string>
+    <string name="mtx_qr_toolong">Dieser Link ist zu lang, um ihn als QR-Code zu zeichnen.</string>
+    <string name="mtx_qr_empty">Vom Funkgerät wurden noch keine Kanäle gelesen.</string>
+
+    <!-- Meshtastic radio settings -->
+    <string name="mts_button">Funkeinstellungen</string>
+    <string name="mts_title">Funkeinstellungen</string>
+    <string name="mts_not_read">Dieser Teil des Funkgeräts wurde noch nicht gelesen, daher kann er nicht geändert werden.</string>
+    <string name="mts_wait">Das Funkgerät hat dieser App seine Einstellungen noch nicht fertig mitgeteilt. Warte einen Moment und öffne dies erneut.</string>
+    <string name="mts_region_row">Region</string>
+    <string name="mts_firmware_note">Die Firmware des Funkgeräts wird an einem Computer aktualisiert, mit dem Meshtastic-Web-Flasher oder seiner Doku, nicht aus Mesh.</string>
+    <string name="mts_restart">Das Funkgerät speichert dies und startet neu. Der Link bricht ab; verbinde dich erneut aus der Liste.</string>
+    <string name="mts_restart_maybe">Das Funkgerät startet möglicherweise neu. Wenn der Link abbricht, verbinde dich erneut aus der Liste.</string>
+    <string name="mts_no_restart">Das Funkgerät behält dies sofort.</string>
+    <string name="mts_careful">Vorsicht: %1$s</string>
+    <string name="mts_cap">Diese Region erlaubt bis zu %1$d dBm.</string>
+    <string name="mts_cap_unknown">Diese App kennt das Limit für diese Region nicht.</string>
+    <string name="mts_range">Von %1$d bis %2$d%3$s.</string>
+    <string name="mts_zero_means">0 bedeutet: %1$s.</string>
+    <string name="mts_set">Setzen</string>
+    <string name="mts_sent_restart">Gesendet: %1$s. Das Funkgerät startet neu; verbinde dich erneut aus der Liste.</string>
+    <string name="mts_sent_now">Gesendet: %1$s.</string>
+    <string name="mts_waiting">Warte auf die Antwort des Funkgeräts.</string>
+    <string name="mts_saved">Gesendet: %1$s. Das Funkgerät hat dies gespeichert.</string>
+    <string name="mts_saved_plain">Gesendet. Das Funkgerät hat dies gespeichert.</string>
+    <string name="mts_saved_restart">Das Funkgerät startet neu; verbinde dich erneut aus der Liste.</string>
+    <string name="mts_saved_maybe">Das Funkgerät startet möglicherweise neu; wenn der Link abbricht, verbinde dich erneut aus der Liste.</string>
+    <string name="mts_dropped_maybe">Gesendet: %1$s. Der Link brach ab; das Funkgerät ist möglicherweise neu gestartet. Verbinde dich erneut aus der Liste und prüfe die Einstellung.</string>
+    <string name="mts_no_answer">Das Funkgerät hat nicht geantwortet. Versuche es erneut.</string>
+    <string name="mts_not_taken">Das Funkgerät hat dies nicht angenommen. %1$s</string>
+    <string name="mts_dropped">Der Link brach ab, bevor das Funkgerät antwortete. Verbinde dich erneut und prüfe die Einstellung.</string>
+    <string name="mts_refused_prefix">Nicht gesendet: %1$s</string>
+    <string name="mts_fixed_set">Meine eingegebene Position als feste Position des Funkgeräts nutzen</string>
+    <string name="mts_fixed_set_help">Fixiert das Funkgerät auf die in dieser App eingegebene Position. Gib sie zuerst aus der Personenliste ein. Das Funkgerät teilt diese Position dann über das Mesh.</string>
+    <string name="mts_fixed_clear">Feste Position nicht mehr nutzen</string>
+    <string name="mts_sort_nearest">Sortierung: nächste zuerst (%1$s)</string>
+    <string name="about_licences">Lizenzen</string>
+    <string name="licences_title">Lizenzen</string>
+    <string name="licences_source_head">Quellcode</string>
+    <string name="licences_no_text">%s braucht hier keinen Lizenztext.</string>
+    <string name="licences_licence">Mesh ist freie Software: GPL-3.0-only, Urheber wander wildwood. Die Meshtastic-Protokolldefinitionen darin sind unverändert und bleiben unter GPL-3.0, Urheber Meshtastic LLC. Worauf es aufbaut, behält seine eigenen Lizenzen, unten aufgeführt.</string>
+    <string name="licences_back">Zurück</string>
+    <string name="about_no_browser_address">Kein Browser installiert. Die Adresse ist %1$s.</string>
+    <string name="licences_full_head">Vollständige Texte</string>
+    <string name="licences_full_gpl">GNU General Public License v3 (vollständiger Text)</string>
+    <string name="licences_full_apache">Apache License 2.0 (vollständiger Text)</string>
+    <string name="licences_full_ofl">SIL Open Font License 1.1 (vollständiger Text)</string>
+    <string name="about_feed_the_llamas">Feed the llamas</string>
+    <!-- shared-about: contact row + privacy section (edit in /opt/projects/shared-about) -->
+    <string name="about_write_to">An %1$s schreiben</string>
+    <string name="about_no_mail_app">Keine E-Mail-App installiert. Die Adresse ist %1$s.</string>
+    <string name="about_open_drawer">%1$s öffnen</string>
+    <string name="about_close_drawer">%1$s schließen</string>
+    <string name="about_intro_head">Was sie tut</string>
+    <string name="about_contact_head">Kontakt</string>
+    <string name="about_links_head">Links</string>
+    <string name="privacy_who_title">Wer wir sind</string>
+    <string name="privacy_who">Diese App wird von wander wildwood gemacht, einem unabhängigen Entwickler: eine Person, kein Unternehmen. Damit ist wander wildwood der Verantwortliche für alles, was die App selbst verarbeitet, und das ist sehr wenig: Was du eingibst, bleibt auf diesem Telefon, es sei denn, du sendest es selbst irgendwohin, und nichts kommt beim Entwickler an.</string>
+    <string name="privacy_contact_title">Wie du uns erreichst</string>
+    <string name="privacy_contact">Schreib an email@wanderthe.dev, zu deinen Daten oder zu allem anderen.</string>
+    <string name="privacy_rights_title">Deine Rechte</string>
+    <string name="privacy_rights">Nach der DSGVO kannst du verlangen, die über dich gespeicherten Daten einzusehen, sie berichtigen oder löschen zu lassen, ihre Nutzung einzuschränken oder ihr zu widersprechen, eine Kopie mitzunehmen, eine Einwilligung zu widerrufen und dich bei einer Datenschutzbehörde zu beschweren. Da die App das, was sie speichert, nur auf deinem Telefon hält, kannst du das meiste selbst tun: Entferne einen Kanal von deinem Funkgerät oder nutze keine feste Position mehr in der App, lösche die App-Daten in den Android-Einstellungen oder deinstalliere die App.</string>
+    <string name="privacy_basis_title">Rechtsgrundlage und Speicherdauer</string>
+    <string name="privacy_basis">Die App gibt dem Entwickler keine personenbezogenen Daten, daher braucht der Entwickler dafür keine Rechtsgrundlage nach der DSGVO. Was die App auf diesem Telefon tut, tut sie für dich und deine eigene Nutzung.</string>
+    <string name="privacy_kept">Was die App auf diesem Telefon speichert, bleibt, bis du es löschst, die App-Daten in den Android-Einstellungen löschst oder die App deinstallierst. Alles, was außerhalb der App gespeichert, geteilt oder synchronisiert wird, bleibt dort, bis es dort entfernt wird.</string>
+    <string name="privacy_home">Wenn Home, der Launcher des Autors, auf dem Telefon ist, folgt die App seinem Dunkelmodus-Schalter. Sie fragt Home nur, ob der Dunkelmodus an ist, und die Antwort bleibt auf dem Telefon.</string>
+    <string name="legal_updated">Zuletzt aktualisiert am 29. Dezember 2026.</string>
+    <!-- /shared-about -->
+    <string name="settings_dark">Dunkelmodus</string>
+    <string name="page_arrow_previous">Vorherige Seite</string>
+    <string name="page_arrow_next">Nächste Seite</string>
+</resources>
